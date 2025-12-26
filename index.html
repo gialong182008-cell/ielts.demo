@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IELTS Writing Task 2 – Paraphrase Demo</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #f7f7f7;
+
+  /* Background logo (mờ) */
+  background-image: url("https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 300px;
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(247, 247, 247, 0.92);
+  z-index: -1;
+}
+
+h2 {
+  text-align: center;
+  color: #10a37f;
+}
+
+textarea, select, button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background-color: #10a37f;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0e8f6f;
+}
+
+#result {
+  margin-top: 20px;
+  padding: 15px;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  white-space: pre-wrap;
+}
+
+footer {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 12px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<h2>IELTS Writing Task 2 – Paraphrase Demo</h2>
+
+<p><b>Select a sample question or paste your own:</b></p>
+
+<select id="samples" onchange="loadSample()">
+  <option value="">-- Select a sample question --</option>
+  <option>Some people think that children should start school at an early age.</option>
+  <option>Many people believe that technology has made life more complicated.</option>
+  <option>Some people argue that governments should invest more in public transport.</option>
+  <option>Modern lifestyles are responsible for many health problems.</option>
+  <option>Studying abroad provides more benefits than studying in one’s home country.</option>
+</select>
+
+<textarea id="question" rows="5" placeholder="Paste IELTS Writing Task 2 question here..."></textarea>
+
+<select id="band">
+  <option>Band 6.5</option>
+  <option>Band 7.0</option>
+  <option>Band 7.5</option>
+  <option>Band 8.0</option>
+</select>
+
+<button onclick="paraphrase()">Paraphrase</button>
+
+<div id="result"></div>
+
+<footer>
+  Demo version – No backend required – For learning & presentation purposes
+</footer>
+
+<script>
+function loadSample() {
+  document.getElementById("question").value =
+    document.getElementById("samples").value;
+}
+
+function paraphrase() {
+  const q = document.getElementById("question").value ||
+    "Some people think that children should start school at an early age.";
+
+  const output =
+`ORIGINAL QUESTION:
+${q}
+
+==================================================
+
+PARAPHRASE – BAND 6.5:
+Some people believe that children should begin attending school at a young age.
+
+PARAPHRASE – BAND 7.0:
+It is believed by many individuals that starting formal education early can be beneficial.
+
+PARAPHRASE – BAND 7.5:
+There is an argument that enrolling children in school at an early stage positively influences their development.
+
+PARAPHRASE – BAND 8.0:
+A widely held view is that early exposure to formal education plays a crucial role in shaping children's academic abilities.
+
+==================================================
+
+VOCABULARY UPGRADE (TASK 2):
+
+think → believe / argue / maintain  
+people → individuals / members of society  
+good → beneficial / advantageous  
+bad → detrimental / harmful  
+important → crucial / vital / significant  
+cause → lead to / result in / give rise to  
+spend money → allocate funds  
+problem → issue / challenge  
+
+==================================================
+
+NOTE:
+This is a static demo designed to simulate an IELTS paraphrasing tool.
+`;
+
+  document.getElementById("result").innerText = output;
+}
+</script>
+
+</body>
